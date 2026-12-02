@@ -1,14 +1,19 @@
 import os
 
-#def sort_files_by_type():
-def main(target_folder):
+def sort_files_by_type(target_folder):
     for files in os.listdir(target_folder):
         file_path = os.path.join(target_folder, files)
-        print (file_path)
 
-#def main():
-    #user_folder = input("Enter the folder path to sort: ")
-    #print(user_folder)
+        if os.path.isfile(file_path):
+            _, ext = os.path.splitext(files)
+            folder_name = ext.lstrip(".").lower()
+
+            destination_folder = os.path.join(target_folder, folder_name)
+            print(destination_folder)
+
+def main():
+    user_folder = input("Enter the folder path to sort: ")
+    print(user_folder)
 
 if __name__ == "__main__":
     main()
