@@ -9,6 +9,10 @@ def sort_files_by_type(target_folder):
             folder_name = ext.lstrip(".").lower()
 
             destination_folder = os.path.join(target_folder, folder_name)
+            try:
+                os.makedirs(destination_folder)
+            except FileExistsError:
+                pass
             print(destination_folder)
 
 def main():
