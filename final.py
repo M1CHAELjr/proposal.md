@@ -14,13 +14,13 @@ def sort_files_by_type(target_folder):
             except FileExistsError:
                 pass
 
-            destination_folder = os.path.join(destination_folder, files)
+            destination_path = os.path.join(destination_folder, files)
             print (f'Sorting {files} into {destination_folder}...')
-            os.replace(file_path, destination_folder)
+            os.replace(file_path, destination_path)
 
 def main():
-    user_folder = input("Enter the folder path to sort: ")
-    print(user_folder)
+    user_folder = input("Enter the folder path to sort: ").strip()
+    sort_files_by_type(user_folder)
 
 if __name__ == "__main__":
     main()
