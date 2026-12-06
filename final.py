@@ -2,6 +2,8 @@ import os
 import pygame
 
 def sort_files_by_type(target_folder):
+    print_lines = []
+    
     for files in os.listdir(target_folder):
         file_path = os.path.join(target_folder, files)
 
@@ -16,12 +18,12 @@ def sort_files_by_type(target_folder):
                 pass
 
             destination_path = os.path.join(destination_folder, files)
-            print (f'Sorting {files} into {destination_folder}...')
+            message = f'Sorting {files} into {destination_folder}...'
+            print (message)
+            print_lines.append(message)
             os.replace(file_path, destination_path)
 
-#def user_input(user_folder):
-    #user_folder = input("Enter the folder path to sort: ").strip()
-    #sort_files_by_type(user_folder)
+    return print_lines
 
 
 def main():
