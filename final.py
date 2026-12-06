@@ -28,7 +28,7 @@ def sort_files_by_type(target_folder):
 
 def main():
     user_folder = input("Enter the folder path to sort: ").strip()
-    sort_files_by_type(user_folder)
+    print_lines = sort_files_by_type(user_folder)
     
     pygame.init()
     pygame.display.set_caption("Sort-a-ton")
@@ -36,14 +36,24 @@ def main():
     dt = 0 
     resolution = (800, 800)
     screen = pygame.display.set_mode(resolution)
-    sort = (resolution)
+    font = pygame.font.SysFont(None, 28)
+    
     running = True
     while running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
+        
         white = pygame.Color(255, 255, 255)
+        black = pygame.Color(0, 0, 0)
         screen.fill(white)
+        
+        y = 30
+        for line in print_lines:
+            text_surface = font.render(line, True, black)
+            screen.blit(text_surface, (30, y))
+            y += 30
+        
         pygame.display.flip()
         dt = clock.tick(12)
     pygame.quit()
