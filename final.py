@@ -19,12 +19,12 @@ def sort_files_by_type(target_folder):
             print (f'Sorting {files} into {destination_folder}...')
             os.replace(file_path, destination_path)
 
-def main():
+def user_input():
     user_folder = input("Enter the folder path to sort: ").strip()
     sort_files_by_type(user_folder)
 
 
-def pygame_visuals():
+def main():
     pygame.init()
     pygame.display.set_caption("Sort-a-ton")
     clock = pygame.time.Clock()
@@ -37,7 +37,7 @@ def pygame_visuals():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
-        white = pygame.color(255, 255, 255)
+        white = pygame.Color(255, 255, 255)
         screen.fill(white)
         pygame.display.flip()
         dt = clock.tick(12)
