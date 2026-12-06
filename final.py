@@ -19,12 +19,15 @@ def sort_files_by_type(target_folder):
             print (f'Sorting {files} into {destination_folder}...')
             os.replace(file_path, destination_path)
 
-def user_input():
-    user_folder = input("Enter the folder path to sort: ").strip()
-    sort_files_by_type(user_folder)
+#def user_input(user_folder):
+    #user_folder = input("Enter the folder path to sort: ").strip()
+    #sort_files_by_type(user_folder)
 
 
 def main():
+    user_folder = input("Enter the folder path to sort: ").strip()
+    sort_files_by_type(user_folder)
+    
     pygame.init()
     pygame.display.set_caption("Sort-a-ton")
     clock = pygame.time.Clock()
