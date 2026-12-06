@@ -1,4 +1,5 @@
 import os
+import pygame
 
 def sort_files_by_type(target_folder):
     for files in os.listdir(target_folder):
@@ -21,6 +22,26 @@ def sort_files_by_type(target_folder):
 def main():
     user_folder = input("Enter the folder path to sort: ").strip()
     sort_files_by_type(user_folder)
+
+
+def pygame_visuals():
+    pygame.init()
+    pygame.display.set_caption("Sort-a-ton")
+    clock = pygame.time.Clock()
+    dt = 0 
+    resolution = (800, 800)
+    screen = pygame.display.set_mode(resolution)
+    sort = (resolution)
+    running = True
+    while running:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+        white = pygame.color(255, 255, 255)
+        screen.fill(white)
+        pygame.display.flip()
+        dt = clock.tick(12)
+    pygame.quit()
 
 if __name__ == "__main__":
     main()
