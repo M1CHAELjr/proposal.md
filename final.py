@@ -52,10 +52,10 @@ def main():
 
         screen.blit(bg_image, (0, 0))
         
-        y = 30
+        y = 250
         for line in print_lines:
             text_surface = font.render(line, True, black)
-            screen.blit(text_surface, (30, y))
+            screen.blit(text_surface, (50, y))
             y += 30
         
         pygame.display.flip()
