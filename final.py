@@ -36,6 +36,8 @@ def main():
     dt = 0 
     resolution = (800, 800)
     screen = pygame.display.set_mode(resolution)
+    bg_image = pygame.image.load("pixel_fileExplorer_logo.webp").convert()
+    bg_image = pygame.transform.scale(bg_image, resolution)
     font = pygame.font.SysFont(None, 28)
     
     running = True
@@ -47,6 +49,8 @@ def main():
         white = pygame.Color(255, 255, 255)
         black = pygame.Color(0, 0, 0)
         screen.fill(white)
+
+        screen.blit(bg_image, (0, 0))
         
         y = 30
         for line in print_lines:
