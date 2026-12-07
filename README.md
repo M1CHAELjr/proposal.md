@@ -4,7 +4,7 @@
 Github Link:
 https://github.com/M1CHAELjr/proposal.md.git
 
-Youtube link:
+Youtube link: https://youtu.be/TBcwxP5yTGA
 
 
 ## Description
